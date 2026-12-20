@@ -1,19 +1,15 @@
 ---
-version: '3'
-
 services:
-  kitchen-sensor:
-    image: jcostom/sensorem:latest
-    container_name: kitchen-sensor
+  sensorem:
+    image: ghcr.io/jcostom/sensorem:latest
+    container_name: sensorem
     restart: unless-stopped
     environment:
       TZ: America/New_York
-      APIKEY: <my-switchbot-api-key>
-      DEVID: <my-switchbot-device-id>
-      SLEEPTIME: 300
-      INFLUX_BUCKET: <my-InfluxDB-2.x-Bucket-Name>
-      INFLUX_ORG: <my-InfluxDB-2.x-Org-Name>
-      INFLUX_TOKEN: <my-InfluxDB-2.x-Token>
-      INFLUX_URL: 'http://<my-influxDB-server:8086/'
-      INFLUX_MEASUREMENT_NAME: kitchen
+      # CONFIG: /config/config.json   # the default
+      # DEBUG: 1
+    volumes:
+      # Holds config.json: SwitchBot and InfluxDB settings, and the sensors
+      # to read. See config/config.json in this repo for the format.
+      - ./config:/config:ro
     network_mode: bridge
